@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: onetik
+    runtime: python
+    plan: starter
+    buildCommand: "echo 'No external packages required'"
+    startCommand: "python onetik.py"
+    disk:
+      name: onetik-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: ONETIK_DATA_DIR
+        value: /var/data
